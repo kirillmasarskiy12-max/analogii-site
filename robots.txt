@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kirillmasarskiy12-max.github.io/analogii-site/sitemap.xml
