@@ -111,10 +111,19 @@ def render_tasks(slug, title, description, lead, questions, total):
     return out.replace("{count}", str(total))
 
 
+def voprosy(n):
+    """«вопрос», «вопроса» или «вопросов» под число."""
+    if n % 10 == 1 and n % 100 != 11:
+        return "вопрос"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "вопроса"
+    return "вопросов"
+
+
 def render_passage(slug, px, questions, total):
     title = f"Вопросы по прочитанному тексту: «{px['title']}»"
     description = (
-        f"Отрывок «{px['title']}» и {len(questions)} вопроса к нему с ответами и "
+        f"Отрывок «{px['title']}» и {len(questions)} {voprosy(len(questions))} к нему с ответами и "
         "разбором — задание словесной части психометрического экзамена на русском."
     )
     paras = "\n".join(
